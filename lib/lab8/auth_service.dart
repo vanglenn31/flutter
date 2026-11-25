@@ -8,18 +8,25 @@ class AuthService {
 
   //google sign in
   Future<User?> signInWithGoogle() async {
-
-    //web
-    if (kIsWeb){
-      
+  try {
+    // Web
+    if (kIsWeb) {
       GoogleAuthProvider googleProvider = GoogleAuthProvider();
-      UserCredential userCredential = await _auth.signInWithPopup(googleProvider);
+
+      UserCredential userCredential =
+          await _auth.signInWithPopup(googleProvider);
+
       return userCredential.user;
-    } 
-    //mobile
-    else{
+    }
+
+    // Android
+    else {
       final googleUser = await _googleSignIn!.signIn();
-      if (googleUser == null) return null;
+
+      if (googleUser == null) {
+        print("Google Sign-In cancelled.");
+        return null;
+      }
 
       final googleAuth = await googleUser.authentication;
 
@@ -27,9 +34,20 @@ class AuthService {
         accessToken: googleAuth.accessToken,
         idToken: googleAuth.idToken,
       );
-      return(await _auth.signInWithCredential(credential)).user;
+
+      final userCredential =
+          await _auth.signInWithCredential(credential);
+
+      print("Google Sign-In successful!");
+      print("User: ${userCredential.user?.email}");
+
+      return userCredential.user;
     }
+  } catch (e) {
+    print("Google Sign-In Error: $e");
+    return null;
   }
+}
 
   //register email and password
   Future<User?> registerWithEmail(String email, String password) async {
@@ -67,10 +85,11 @@ Future<bool> forgotPassword(String email) async {
   //Sign Out
 
   Future<User?> signOut() async {
-    if(!kIsWeb){
-      await _googleSignIn?.signOut();
-    }
-    await _auth.signOut();
+     if (!kIsWeb) {
+    await _googleSignIn?.signOut();
+  }
+
+  await _auth.signOut();
   }
 
   Stream<User?> get userStream => _auth.authStateChanges();

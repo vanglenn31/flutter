@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "248174434856-dhhmk8aqe19rmj15p0uucjmbcl81rmc2.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.my_first_app",
+            "certificate_hash": "a6e155df609a1de2f0f0ff11f635760be1d0dbc9"
+          }
+        },
+        {
           "client_id": "248174434856-pglc7tptg74f76bbt4pg5kl93kodv0n2.apps.googleusercontent.com",
           "client_type": 3
         }

@@ -161,30 +161,51 @@ class _LoginPageState extends State<LoginPage> {
               SizedBox(height: 24),
 
               // Google Login
-              ElevatedButton.icon(
-                icon: Icon(Icons.login),
-                label: Text("Sign in with Google"),
-                onPressed: loading
-                    ? null
-                    : () async {
-                        setState(() => loading = true);
+              // Google Login
+ElevatedButton.icon(
+  icon: Icon(Icons.login),
+  label: loading
+      ? CircularProgressIndicator(color: Colors.white)
+      : Text("Sign in with Google"),
+  onPressed: loading
+      ? null
+      : () async {
+          setState(() => loading = true);
 
-                        final user = await auth.signInWithGoogle();
+          try {
+            final user = await auth.signInWithGoogle();
 
-                        if (!mounted) return;
+            if (!mounted) return;
 
-                        setState(() => loading = false);
+            if (user != null) {
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => HomePage(),
+                ),
+              );
+            } else {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text("Google Sign-In failed or was cancelled."),
+                ),
+              );
+            }
+          } catch (e) {
+            if (!mounted) return;
 
-                        if (user != null) {
-                          Navigator.pushReplacement(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) => HomePage(),
-                            ),
-                          );
-                        }
-                      },
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text("Error: $e"),
               ),
+            );
+          } finally {
+            if (mounted) {
+              setState(() => loading = false);
+            }
+          }
+        },
+),
 
               SizedBox(height: 12),
 
