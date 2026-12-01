@@ -50,20 +50,20 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyAcCxcyaEmxNlnwkqrbjJkvxju-Fqf3ZWM',
-    appId: '1:248174434856:web:a8d557e94ba0a31f3ff31d',
-    messagingSenderId: '248174434856',
-    projectId: 'notes-68a00',
-    authDomain: 'notes-68a00.firebaseapp.com',
-    storageBucket: 'notes-68a00.firebasestorage.app',
-    measurementId: 'G-415VHR4DMF',
+    apiKey: 'AIzaSyDCxtGYFooKh91jozPFUg7clOIjQVdT75E',
+    appId: '1:394361164068:web:93ef2324248fb3e1f2e3b1',
+    messagingSenderId: '394361164068',
+    projectId: 'sitesync-157aa',
+    authDomain: 'sitesync-157aa.firebaseapp.com',
+    storageBucket: 'sitesync-157aa.firebasestorage.app',
+    measurementId: 'G-2Z9ZPKBLZR',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyCEKy60hOhPbeXDCy7CySwJbSHpoz3w-m0',
-    appId: '1:248174434856:android:ac36b52befc588083ff31d',
-    messagingSenderId: '248174434856',
-    projectId: 'notes-68a00',
-    storageBucket: 'notes-68a00.firebasestorage.app',
+    apiKey: 'AIzaSyDYi7f9VQR4vHCHpbRzS-pMyzK5Uvghj_s',
+    appId: '1:394361164068:android:7aae4a7ac77a36ebf2e3b1',
+    messagingSenderId: '394361164068',
+    projectId: 'sitesync-157aa',
+    storageBucket: 'sitesync-157aa.firebasestorage.app',
   );
 }
